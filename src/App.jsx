@@ -1,35 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import './App.css';
+import HeaderBar from './components/HeaderBar';
+import DigitalTwin from './components/DigitalTwin';
+import MetricsPanel from './components/MetricsPanel';
+import ActionFeed from './components/ActionFeed';
+import ChartsPanel from './components/ChartsPanel';
+import Leaderboard from './components/Leaderboard';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="control-room">
+      {/* Header Bar - Full Width */}
+      <HeaderBar />
+
+      {/* Main Content - Bento Grid */}
+      <div className="main-content">
+        {/* Left Panel - Digital Twin */}
+        <DigitalTwin />
+
+        {/* Right Top - Metrics */}
+        <MetricsPanel />
+
+        {/* Right Bottom - Action Feed */}
+        <ActionFeed />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      {/* Bottom Content */}
+      <div className="bottom-content">
+        {/* Bottom Left - Charts */}
+        <ChartsPanel />
+
+        {/* Bottom Right - Leaderboard */}
+        <Leaderboard />
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
